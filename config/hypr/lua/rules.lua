@@ -44,7 +44,8 @@ hl.window_rule({
 	border_size = 0,
 })
 
--- Keep a minimum set of workspaces always available
+-- Keep the five persistent workspaces on the external monitor when connected.
+-- Persistent workspaces return to DP-1 after the monitor is reconnected.
 for i = 1, 5 do
 	hl.workspace_rule({ workspace = tostring(i), monitor = "DP-1", persistent = true })
 end

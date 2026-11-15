@@ -5,6 +5,7 @@ echo "[INFO] Installing compositor and portal stack via yay..."
 
 yay -S --noconfirm --needed \
   hyprland \
+  hyprpm \
   xdg-desktop-portal-hyprland \
   xdg-desktop-portal-gtk
 

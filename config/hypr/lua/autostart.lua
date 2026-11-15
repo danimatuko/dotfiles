@@ -9,7 +9,7 @@
 --
 hl.on("hyprland.start", function()
 	-- hyprpm loads enabled plugins into each new Hyprland process.
-	hl.exec_cmd("sh -c 'hyprpm reload >/tmp/hyprpm-reload.log 2>&1'")
+	hl.exec_cmd("sh -c 'command -v hyprpm >/dev/null 2>&1 && hyprpm reload >/tmp/hyprpm-reload.log 2>&1'")
 	hl.exec_cmd("qs -c noctalia-shell")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("hyprsunset")
