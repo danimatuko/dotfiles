@@ -2,6 +2,12 @@
 
 set -e
 
+case ${1:-} in
+	--legacy) ;;
+	--ambxst|--hyprconf) exec bash "$(dirname "$0")/bin/dotfiles" install "${1#--}" ;;
+	*) exec bash "$(dirname "$0")/bin/dotfiles" "$@" ;;
+esac
+
 STAGE_INDEX=0
 STAGE_TOTAL=11
 
