@@ -16,9 +16,17 @@ Current top-level directories:
 
 ## Fresh Arch install: Ambxst desktop
 
-From a checkout containing this profile, run `bash install.sh --ambxst` as a
-regular sudo user on updated Arch Linux with Git, working graphics drivers and
-internet access. Use a local console and preferably Ethernet: the upstream
+On a fresh, updated Arch Linux system with curl, working graphics drivers and
+internet access, run as a regular sudo user from an interactive terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/danimatuko/dotfiles/main/bootstrap.sh | bash
+```
+
+This runs code from `main`, installs Git if needed and clones into `~/dotfiles`.
+To inspect the code first or use an existing checkout containing this profile,
+run `bash install.sh --ambxst` from the reviewed checkout instead.
+Use a local console and preferably Ethernet: the upstream
 Ambxst installer installs AUR packages and can stop iwd. Review the installer
 before accepting. This desktop-only option skips the legacy stages below.
 
