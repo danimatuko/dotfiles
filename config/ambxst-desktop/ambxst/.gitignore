@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/binds.json
+!/config/
+/config/*
+!/config/bar.json
+!/config/compositor.json
+!/config/desktop.json
+!/config/dock.json
+!/config/lockscreen.json
+!/config/notch.json
+!/config/overview.json
+!/config/performance.json
+!/config/system.json
+!/config/theme.json
+!/config/workspaces.json

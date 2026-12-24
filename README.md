@@ -14,7 +14,28 @@ Current top-level directories:
 - themes: shared theme assets
 - scripts: helper scripts and unit files
 
-## Installation
+## Fresh Arch install: Ambxst desktop
+
+From a checkout containing this profile, run `bash install.sh --ambxst` as a
+regular sudo user on updated Arch Linux with Git, working graphics drivers and
+internet access. Use a local console and preferably Ethernet: the upstream
+Ambxst installer installs AUR packages and can stop iwd. Review the installer
+before accepting. This desktop-only option skips the legacy stages below.
+
+It enables COSMIC Greeter, NetworkManager and Bluetooth, installs Hyprland
+and Ambxst 1.4.2, restores the wallpaper collection and links Hyprland,
+Ambxst and WezTerm into `config/ambxst-desktop`. Keep this checkout in place.
+Existing configs, wallpaper directories or display managers block installation.
+After reboot choose Hyprland, then press Super+Shift+R once Ambxst has started
+to load its generated settings. Super+Enter opens WezTerm, Super+Shift+T
+opens settings and Super+Shift+W opens wallpapers.
+
+The laptop rule targets eDP-1 at 2880×1800, 120 Hz and 1.5 scale. Adjust
+`config/ambxst-desktop/hypr/lua/monitors.lua` for another panel. Other
+outputs use their preferred modes. Review future settings diffs for private
+values before committing. Wallpaper selection lives in the user cache.
+
+## Legacy installation
 
 Clone and run:
 

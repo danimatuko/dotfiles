@@ -2,6 +2,10 @@
 
 set -e
 
+if [[ ${1:-} == --ambxst ]]; then
+	exec bash "$(dirname "$0")/setup/ambxst.sh"
+fi
+
 STAGE_INDEX=0
 STAGE_TOTAL=11
 
