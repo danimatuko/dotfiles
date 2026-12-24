@@ -1,31 +1,44 @@
 #!/usr/bin/env bash
-install_desktop() {
-	local desktop="$root/desktop/ambxst" walls="$HOME/Pictures/Wallpapers"
-	local display=/etc/systemd/system/display-manager.service app
-	local -a files=("$root/packages/desktop.txt") packages
-	source "$desktop/version.conf"
-	source "$desktop/install.sh"
+# Sourced by install.sh for the Arch desktop installation.
+
+check_desktop_targets() {
+	local app target src
 	for app in hypr ambxst personal-hypr; do
-		local target="$HOME/.config/$app" src="$desktop/config/$app"
+		target="$HOME/.config/$app"
+		src="$desktop/config/$app"
 		if [[ $app == personal-hypr ]]; then src="$root/hyprland"; fi
 		if exists "$target" && [[ ! $target -ef $src ]]; then
 			die "Keeping $target. Use --hyprland for an existing desktop."
 		fi
 	done
+}
+
+install_desktop() {
+	local desktop="$root/desktop/ambxst" walls="$HOME/Pictures/Wallpapers"
+	local display=/etc/systemd/system/display-manager.service
+	local -a files=("$root/packages/desktop.txt") packages
+	source "$desktop/version.conf"
+	source "$desktop/install.sh"
+
+	# Check for conflicts before asking for sudo or downloading packages.
+	check_desktop_targets
 	if [[ $mode == --all ]]; then files+=("$root/packages/core.txt" "$root/packages/development.txt"); fi
 	mapfile -t packages < <(sort -u "${files[@]}")
 	if ! exists "$display"; then packages+=(cosmic-greeter); fi
 	confirm "Install Ambxst $version, Arch and AUR dependencies and enable network/Bluetooth services?" || exit 0
 	sudo pacman -S --needed "${packages[@]}"
+
 	install_font
 	if ! exists "$walls"; then
 		checkout_pin "$walls" https://github.com/shell-ninja/Wallpapers.git 74b2e52abc242c19a5c3125906623deb12fd9981
 	fi
 	prepare_ambxst
+
 	link_config "$root/hyprland" "$HOME/.config/personal-hypr"
 	link_config "$desktop/config/ambxst" "$HOME/.config/ambxst"
 	Hyprland --verify-config -c "$desktop/config/hypr/hyprland.lua"
 	link_config "$desktop/config/hypr" "$HOME/.config/hypr"
+
 	if ! exists "$display"; then
 		sudo systemctl enable cosmic-greeter
 		sudo systemctl set-default graphical.target

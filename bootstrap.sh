@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Clone the repository and hand off to the local installer.
 set -euo pipefail
 
 main() {

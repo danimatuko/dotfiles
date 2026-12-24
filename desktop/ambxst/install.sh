@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Sourced by setup/desktop.sh after loading the Ambxst version and checksums.
 repo="$HOME/.local/src/ambxst"
 
 install_ambxst() (
