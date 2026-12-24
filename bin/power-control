@@ -4,7 +4,7 @@
 # Usage: power-control <lock|logout|reboot|shutdown>
 
 # Source centralized sounds
-source ~/dotfiles/scripts/sounds.sh
+source "$(dirname "$(realpath "$0")")/../scripts/sounds.sh"
 
 ACTION="${1:-none}"
 notify_cmd="$HOME/.local/bin/notify"

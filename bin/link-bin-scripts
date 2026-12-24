@@ -10,7 +10,7 @@
 # use this to sync and activate your custom bin scripts on a new machine.
 # ------------------------------------------------------------------------------
 
-dotfiles_dir="$HOME/dotfiles"
+dotfiles_dir="$(dirname "$(dirname "$(realpath "$0")")")"
 bin_dir="$dotfiles_dir/bin"
 local_bin_dir="$HOME/.local/bin"
 

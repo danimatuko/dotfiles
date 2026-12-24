@@ -4,7 +4,7 @@ set -euo pipefail
 
 # Get theme name from command line
 THEME=$1
-THEMES_DIR="$HOME/dotfiles/themes"
+THEMES_DIR="$(dirname "$(dirname "$(realpath "$0")")")/themes"
 CURRENT_THEME="$HOME/.cache/current-theme"
 
 echo "Switching to theme: $THEME"

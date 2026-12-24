@@ -3,8 +3,8 @@ set -euo pipefail
 
 main() {
 	local dest="$HOME/dotfiles" answer
-	if (( EUID == 0 )) || [[ ! -f /etc/arch-release ]] || ! command -v sudo >/dev/null; then
-		echo "Run on Arch Linux as a regular user with sudo access." >&2
+	if (( EUID == 0 )) || ! command -v pacman >/dev/null; then
+		echo "Run on Arch or an Arch-based distro as a regular user." >&2
 		return 1
 	fi
 	if [[ -e $dest || -L $dest ]]; then

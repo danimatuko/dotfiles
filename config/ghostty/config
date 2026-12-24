@@ -1,4 +1,3 @@
 term = xterm-256color
 font-family = BlexMono Nerd Font Mono
-theme = noctalia
-command = /usr/bin/fish
+theme = kanagawa

@@ -1,0 +1,5 @@
+neovim
+lazygit
+nodejs
+npm
+opencode

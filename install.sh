@@ -1,128 +1,33 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(dirname "$(realpath "$0")")
+die() { echo "Error: $*" >&2; exit 1; }
+exists() { [[ -e $1 || -L $1 ]]; }
+confirm() {
+	local reply
+	read -rp "$1 [y/N] " reply && [[ $reply =~ ^[yY]$ ]]
+}
+source "$root/setup/links.sh"
+source "$root/setup/desktop.sh"
 
-set -e
-
-case ${1:-} in
-	--legacy) ;;
-	--ambxst|--hyprconf) exec bash "$(dirname "$0")/bin/dotfiles" install "${1#--}" ;;
-	*) exec bash "$(dirname "$0")/bin/dotfiles" "$@" ;;
+(( EUID != 0 )) || die "Run as your regular user."
+(( $# <= 1 )) || die "Choose one installation mode."
+mode=${1:-}
+if [[ -z $mode ]]; then
+	echo "Core: personal configs | Hyprland: personal overrides | Desktop: Ambxst | All: complete Arch setup"
+	select mode in --core --hyprland --desktop --all Cancel; do
+		[[ $mode == Cancel ]] && exit 0
+		[[ -n $mode ]] && break
+	done
+fi
+case $mode in
+	--core) link_core ;;
+	--hyprland) link_hyprland ;;
+	--desktop|--all)
+		command -v pacman >/dev/null || die "Desktop installation requires Arch or an Arch-based distro."
+		if pgrep -u "$UID" -x Hyprland >/dev/null; then die "Log out of Hyprland first."; fi
+		install_desktop
+		if [[ $mode == --all ]]; then link_core; fi
+		;;
+	*) die "Usage: ./install.sh [--core|--hyprland|--desktop|--all]" ;;
 esac
-
-STAGE_INDEX=0
-STAGE_TOTAL=11
-
-confirm_prompt() {
-	local message="$1"
-	if command -v gum &>/dev/null; then
-		gum confirm "$message"
-	else
-		read -r -p "$message [y/N] " confirm
-		[[ "$confirm" =~ ^[Yy]$ ]]
-	fi
-}
-
-stage() {
-	local title="$1"
-	local detail="$2"
-	STAGE_INDEX=$((STAGE_INDEX + 1))
-	local label progress
-	label=$(printf '%02d' "$STAGE_INDEX")
-	progress="$label/$STAGE_TOTAL"
-
-	if command -v gum &>/dev/null; then
-		printf '\n'
-		gum style --foreground 240 -- "$progress"
-		gum style --foreground 212 --bold -- "$title"
-		if [ -n "$detail" ]; then
-			gum style --margin "0 0 1 0" --foreground 245 -- "$detail"
-		else
-			printf '\n'
-		fi
-		gum style --foreground 240 -- "------------------------------------------------------------"
-		return
-	fi
-
-	printf '\n%s\n' "$progress"
-	printf '%s\n' "$title"
-	if [ -n "$detail" ]; then
-		printf '%s\n' "$detail"
-	fi
-	printf '%s\n' "------------------------------------------------------------"
-}
-
-confirm_prompt "Start dotfiles installation now?" || {
-	echo "[INFO] Installation cancelled."
-	exit 0
-}
-
-if confirm_prompt "Backup your current config files before install?"; then
-	BACKUP_DIR="$HOME/dotfiles_backup_$(date +%Y-%m-%d_%H-%M-%S)"
-	echo "[INFO] Backing up existing dotfiles to $BACKUP_DIR..."
-	mkdir -p "$BACKUP_DIR"
-
-	mv ~/.config "$BACKUP_DIR/config" 2>/dev/null || echo "[INFO] No ~/.config to backup"
-	mv ~/.bashrc "$BACKUP_DIR/" 2>/dev/null || true
-	mv ~/.gitconfig "$BACKUP_DIR/" 2>/dev/null || true
-	mv ~/.tmux.conf "$BACKUP_DIR/" 2>/dev/null || true
-else
-	echo "[INFO] Skipping initial backup."
-fi
-
-trap 'echo -e "\n[ERROR] Dotfiles installation failed."
-if command -v gum &>/dev/null; then
-  gum confirm "Would you like to retry the installation?" && exec bash "$0" || exit 1
-else
-  read -p "Retry installation? [y/N] " confirm
-  [[ "$confirm" =~ ^[Yy]$ ]] && exec bash "$0" || exit 1
-fi' ERR
-
-echo "[INFO] Starting modular install scripts..."
-
-stage "Bootstrap" "AUR helper and installer prerequisites"
-source ~/dotfiles/setup/preinstall.sh
-
-stage "Local Assets" "Prepare machine-specific files and local state"
-source ~/dotfiles/setup/init-local.sh
-
-stage "Display Manager" "Install and configure the graphical login stack"
-source ~/dotfiles/setup/login-manager.sh
-source ~/dotfiles/setup/sddm.sh
-
-stage "Networking" "Install and configure network tooling"
-source ~/dotfiles/setup/network.sh
-
-stage "Bluetooth" "Install desktop Bluetooth support"
-source ~/dotfiles/setup/bluetooth.sh
-source ~/dotfiles/setup/fonts.sh 
-
-stage "Theming" "Install shared icon and desktop theme assets"
-source ~/dotfiles/setup/icons.sh
-
-stage "Desktop" "Install the Hyprland compositor and portal stack"
-source ~/dotfiles/setup/desktop.sh
-
-stage "User Shell" "Configure the default interactive shell"
-source ~/dotfiles/setup/shell.sh
-
-stage "CLI Tools" "Install terminal utilities and editor setup"
-source ~/dotfiles/setup/starship.sh
-source ~/dotfiles/setup/lazyvim.sh
-source ~/dotfiles/setup/terminal.sh
-
-stage "Post-Install" "Validate services and reconcile Wi-Fi backend"
-source ~/dotfiles/setup/postinstall.sh
-
-stage "Command Links" "Link dotfiles bin commands into ~/.local/bin"
-source ~/dotfiles/setup/link-bin.sh
-
-echo -e "\n[OK] Setup complete."
-if confirm_prompt "Link your shell/config files to ~/dotfiles now?"; then
-	stage "Config Links" "Link managed configs into your home directory"
-	source ~/dotfiles/setup/link-dotfiles.sh
-else
-	echo "[INFO] Skipped config sync (your current files stay the same)."
-fi
-
-sudo updatedb
-
-confirm_prompt "Reboot to apply all settings?" && reboot

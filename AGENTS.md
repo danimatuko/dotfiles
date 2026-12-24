@@ -6,48 +6,16 @@ Guidance for agents working in `/home/danimatuko/dotfiles`.
 
 - Root rules apply repo-wide unless a deeper `AGENTS.md` overrides them.
 
-## Verified Source Of Truth
+## Installer boundaries
 
-- Prefer executable behavior over docs when they differ: `install.sh`, `setup/*.sh`, `bin/*`.
-
-## Project Boundaries
-
-- Root repo is shell-script driven; there is no root `package.json`/task runner/CI workflow.
-
-## High-Signal Layout
-
-- `install.sh`: interactive orchestrator; sources setup stages in fixed order.
-- `setup/`: real install/link/uninstall behavior.
-- `config/`: symlinked runtime configs.
-- `bin/`: active command entrypoints linked into `~/.local/bin` by `setup/link-bin.sh`.
-- `config/hypr/`: Hyprland is now Lua-first (`hyprland.lua` + `lua/*.lua` modules). See `config/hypr/LUA_MIGRATION.md` for module ownership and smoke tests.
-
-## Commands That Matter
-
-- Full bootstrap: `./install.sh`
-- Relink dotfiles/configs (destructive move to backup first): `bash setup/link-dotfiles.sh`
-- Relink `bin/` commands: `bash setup/link-bin.sh`
-- Uninstall flow:
-  - preview: `bash setup/uninstall.sh`
-  - apply: `bash setup/uninstall.sh --apply`
-  - apply + restore latest backup: `bash setup/uninstall.sh --apply --restore-latest-backup`
-- Hyprland Lua sanity checks:
-  - parse main file: `luac -p config/hypr/hyprland.lua`
-  - parse all modules: `for f in config/hypr/lua/*.lua; do luac -p "$f"; done`
-
-## Non-Obvious Gotchas
-
-- `install.sh` is interactive (confirm prompts) and runs privileged actions; it is not CI-safe automation.
-- `setup/link-dotfiles.sh` uses `mv` into `~/dotfiles_backup_<timestamp>` for existing targets, including `~/.config/*` entries it manages.
-- `setup/link-bin.sh` deletes existing files/symlinks in `~/.local/bin` before relinking entries from `bin/`.
-- `setup/uninstall.sh` defaults to dry-run and only removes symlinks that resolve under this repo path.
-- `setup/uninstall.sh --apply --restore-latest-backup` removes current `~/.config` before restoring `backup/config`.
-- Prefer `setup/link-dotfiles.sh` and `setup/link-bin.sh`.
-
-## Fast Verification After Shell Edits
-
-- Single file: `bash -n path/to/script`
-- Batch: `for f in setup/*.sh bin/*; do [ -f "$f" ] && bash -n "$f"; done`
+- Target Arch and Arch-based distributions. Keep the installer in Bash.
+- `install.sh` dispatches four modes. Keep personal links (`setup/links.sh`) independent of package and service changes (`setup/desktop.sh`).
+- `--core` and `--hyprland` must work without sudo, network access or a particular desktop shell. Preserve existing files, ask before replacement and back up approved changes. Repeated runs should leave matching links alone.
+- Keep shared Lua preferences in `hyprland/` and personal app configs in `config/`. Desktop commands, pin checks and colors belong under `desktop/ambxst/`. Keep hardware-specific preferences separate from shortcuts.
+- Keep dependency pins in `desktop/ambxst/version.conf`. Use short-lived branches for experiments. Avoid introducing another profile manager.
+- `bin/` holds personal commands. Link regular executable files only. `setup/kvm.sh` is independent of the desktop installation.
+- Never run the live installer for automated checks. Use `bash tests/install.sh` on Arch with Hyprland installed. It uses disposable homes, real config validation and simulated system operations.
+- Check shell edits with `bash -n`, Lua files individually with `luac -p`, and review `git diff --check`.
 
 ## Branch Naming Convention
 
