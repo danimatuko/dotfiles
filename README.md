@@ -4,6 +4,8 @@ My Arch Linux setup for Hyprland and Ambxst. I keep my terminal, editor and keyb
 
 **[Installation](docs/installation.md) · [Where to edit](docs/customization.md) · [Shortcuts](docs/keybindings.md) · [Recovery](docs/troubleshooting.md)**
 
+![Hyprland with the Ambxst top bar and floating dock over a neon city wallpaper](docs/images/desktop.webp)
+
 ## First install
 
 On Arch or an Arch-based distribution, run as your regular user:
@@ -13,6 +15,8 @@ curl -fsSL https://raw.githubusercontent.com/danimatuko/dotfiles/main/bootstrap.
 ```
 
 This runs [bootstrap.sh](bootstrap.sh) from `main`, clones into `~/dotfiles` and opens the installer. Already have a checkout? Run `./install.sh` there.
+
+The menu uses [Gum](https://github.com/charmbracelet/gum) when available in an interactive terminal. Otherwise, enter a number to select a mode.
 
 ## Which mode do I need?
 
