@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Back up only the entries the user explicitly agrees to replace.
 backup=
+
 backup_file() {
 	local dest=$1
 	if [[ -z $backup ]]; then

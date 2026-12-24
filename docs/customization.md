@@ -1,0 +1,20 @@
+# Where do I change this?
+
+[Home](../README.md) · [Shortcuts](keybindings.md)
+
+| Change | Edit |
+| --- | --- |
+| Terminal font and tabs | [WezTerm](../config/wezterm/wezterm.lua) |
+| Shell shortcuts | [Fish abbreviations](../config/fish/conf.d/abbreviations.fish), [Bash aliases](../config/bash/aliases.sh), [Zsh aliases](../config/zsh/aliases.zsh) |
+| Editor and terminal layouts | [Neovim](../config/nvim/), [Zellij](../config/zellij/layouts/) |
+| App shortcuts, navigation and master layout | [binds.lua](../hyprland/binds.lua) |
+| US/Hebrew input and touchpad | [input.lua](../hyprland/input.lua) |
+| Laptop resolution, scaling and external screens | [monitors.lua](../hyprland/monitors.lua) |
+| Ambxst launcher, lock and wallpaper shortcuts | [hyprland.lua](../desktop/ambxst/config/hypr/hyprland.lua) |
+| Bar, dock and appearance | [Ambxst settings](../desktop/ambxst/config/ambxst/config/) |
+| Apps installed on a fresh machine | [Package lists](../packages/) |
+| Ambxst release and binary checksums | [version.conf](../desktop/ambxst/version.conf) |
+
+**Before editing:** `readlink -f ~/.config/wezterm` shows which directory is active. If you kept an existing config during installation, edits to the repository copy may have no effect.
+
+**Changing laptops?** Check output names with `hyprctl monitors`. The current `eDP-1` rule requests 2880×1800 at 120 Hz and 1.5 scale. Other displays use their preferred modes.
