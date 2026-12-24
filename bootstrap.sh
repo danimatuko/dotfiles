@@ -8,7 +8,7 @@ main() {
 		return 1
 	fi
 	if [[ -e $dest || -L $dest ]]; then
-		echo "$dest already exists. Review it before running bash ~/dotfiles/install.sh --ambxst." >&2
+		echo "$dest already exists. Review it before running bash ~/dotfiles/install.sh." >&2
 		return 1
 	fi
 	read -rp "Install Git if needed and clone danimatuko/dotfiles into $dest? [y/N] " answer
@@ -16,8 +16,8 @@ main() {
 	if ! command -v git >/dev/null; then
 		sudo pacman -S --needed git
 	fi
-	git clone --depth=1 --branch main https://github.com/danimatuko/dotfiles.git "$dest"
-	exec bash "$dest/install.sh" --ambxst
+	git clone --branch main https://github.com/danimatuko/dotfiles.git "$dest"
+	exec bash "$dest/install.sh"
 }
 
 # Keep the script stream separate from installer and package manager prompts.

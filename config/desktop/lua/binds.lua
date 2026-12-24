@@ -1,4 +1,4 @@
--- Load after Ambxst. Replace only the combinations we use.
+-- Load after the shell's bindings. Replace only the combinations we use.
 local function bind(keys, action, options)
     hl.unbind(keys)
     hl.bind(keys, action, options or {})
@@ -20,16 +20,6 @@ super("F", window.fullscreen({ action = "toggle" }))
 super("M", window.fullscreen({ mode = "maximized", action = "toggle" }))
 super("SHIFT + X", hl.dsp.exit())
 super("SHIFT + R", exec("hyprctl reload"))
-
-super("A", exec("ambxst run launcher"))
-super("N", exec("ambxst run dashboard"))
-super("V", exec("ambxst run clipboard"))
-super("S", exec("ambxst run screenshot"))
-super("ESCAPE", exec("ambxst lock"))
-super("SHIFT + ESCAPE", exec("ambxst run powermenu"))
-super("SHIFT + A", exec("ambxst reload"))
-super("SHIFT + T", exec("ambxst run config"))
-super("SHIFT + W", exec("ambxst run wallpapers"))
 
 -- Master layout navigation
 hl.config({ general = { layout = "master" } })
@@ -66,7 +56,7 @@ super("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 bind("SUPER + mouse:272", window.drag(), { mouse = true })
 bind("SUPER + mouse:273", window.resize(), { mouse = true })
 
--- Ambxst handles screen brightness and speaker mute.
+-- The desktop handles screen brightness and speaker mute.
 local repeatable = { locked = true, repeating = true }
 bind("XF86AudioRaiseVolume", exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), repeatable)
 bind("XF86AudioLowerVolume", exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), repeatable)
@@ -76,3 +66,9 @@ bind("XF86AudioPrev", exec("playerctl previous"), { locked = true })
 bind("XF86AudioNext", exec("playerctl next"), { locked = true })
 bind("XF86WLAN", exec([[sh -c 'if [ "$(LC_ALL=C nmcli radio wifi)" = enabled ]; then nmcli radio wifi off; else nmcli radio wifi on; fi']]), { locked = true })
 bind("XF86Refresh", exec("wtype -k F5"))
+
+return function(shell)
+    for key, command in pairs(shell) do
+        super(key, exec(command))
+    end
+end
