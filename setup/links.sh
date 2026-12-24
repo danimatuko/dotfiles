@@ -30,10 +30,10 @@ link_config() {
 
 link_core() {
 	local app file
-	for app in bash fish zsh wezterm ghostty kitty nvim zellij; do
+	for app in bash fish wezterm nvim; do
 		link_config "$root/config/$app" "$HOME/.config/$app"
 	done
-	for file in .bashrc .zshrc .tmux.conf .gitconfig; do
+	for file in .bashrc .gitconfig; do
 		link_config "$root/config/$file" "$HOME/$file"
 	done
 	for file in "$root"/bin/*; do

@@ -1,11 +1,6 @@
 fish
-zsh
 starship
 wezterm
-ghostty
-kitty
-tmux
-zellij
 eza
 fd
 bat

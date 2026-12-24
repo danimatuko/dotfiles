@@ -18,7 +18,10 @@ grep -q personal "$HOME/.bashrc"
 ./install.sh --core <<< y
 grep -q personal "$HOME"/dotfiles_backup_*/.bashrc
 ./install.sh --core </dev/null
-[[ $HOME/.bashrc -ef config/.bashrc && $HOME/.config/kitty/kitty.conf -ef config/kitty/kitty.conf ]]
+[[ $HOME/.bashrc -ef config/.bashrc && $HOME/.config/wezterm -ef config/wezterm ]]
+for path in .tmux.conf .zshrc .config/{zsh,ghostty,kitty,zellij}; do
+	[[ ! -e $HOME/$path && ! -L $HOME/$path ]]
+done
 [[ ! -e $HOME/.config/hypr && ! -e $HOME/.config/ambxst ]]
 
 entry="$HOME/.config/hypr/hyprland.lua"

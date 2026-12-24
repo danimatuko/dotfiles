@@ -5,8 +5,8 @@
 | Change | Edit |
 | --- | --- |
 | Terminal font and tabs | [WezTerm](../config/wezterm/wezterm.lua) |
-| Shell shortcuts | [Fish abbreviations](../config/fish/conf.d/abbreviations.fish), [Bash aliases](../config/bash/aliases.sh), [Zsh aliases](../config/zsh/aliases.zsh) |
-| Editor and terminal layouts | [Neovim](../config/nvim/), [Zellij](../config/zellij/layouts/) |
+| Shell shortcuts | [Fish abbreviations](../config/fish/conf.d/abbreviations.fish), [Bash aliases](../config/bash/aliases.sh) |
+| Editor settings | [Neovim](../config/nvim/) |
 | App shortcuts, navigation and master layout | [binds.lua](../hyprland/binds.lua) |
 | US/Hebrew input and touchpad | [input.lua](../hyprland/input.lua) |
 | Laptop resolution, scaling and external screens | [monitors.lua](../hyprland/monitors.lua) |
