@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export HOME="$tmp/home" XDG_RUNTIME_DIR="$tmp/run" PATH="$tmp/bin:/usr/bin"
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME HYPRLAND_INSTANCE_SIGNATURE
+mkdir -p "$HOME/.config" "$tmp/bin" "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+printf '#!/bin/bash\nexit 99\n' > "$tmp/bin/sudo"
+chmod +x "$tmp/bin/sudo"
+echo personal > "$HOME/.bashrc"
+./install.sh --core <<< n
+grep -q personal "$HOME/.bashrc"
+./install.sh --core <<< y
+grep -q personal "$HOME"/dotfiles_backup_*/.bashrc
+./install.sh --core </dev/null
+[[ $HOME/.bashrc -ef config/.bashrc && $HOME/.config/kitty/kitty.conf -ef config/kitty/kitty.conf ]]
+[[ ! -e $HOME/.config/hypr && ! -e $HOME/.config/ambxst ]]
+
+entry="$HOME/.config/hypr/hyprland.lua"
+mkdir -p "${entry%/*}"
+echo '-- other shell' > "$entry"
+./install.sh --hyprland <<< y
+./install.sh --hyprland </dev/null
+[[ $(grep -c personal-hypr "$entry") == 1 ]]
+grep -q 'other shell' "$entry"
+echo 'invalid lua!' > "$entry"
+if ./install.sh --hyprland <<< y &>/dev/null; then exit 1; fi
+[[ $(<"$entry") == 'invalid lua!' ]]
+
+# Exercise the Arch flow without privilege, network or real service changes.
+export HOME="$tmp/arch"
+mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/.local/src/ambxst/.git"
+source desktop/ambxst/version.conf
+printf '#!/bin/bash\necho %s\n' "$revision" > "$tmp/bin/git"
+printf '#!/bin/bash\necho "$*" >> "$HOME/operations"\n' > "$tmp/bin/sudo"
+printf '#!/bin/bash\necho "OpenMono Nerd"\n' > "$tmp/bin/fc-match"
+printf '#!/bin/bash\nexit 1\n' > "$tmp/bin/pgrep"
+printf '#!/bin/bash\nexit 99\n' > "$tmp/bin/curl"
+printf '#!/bin/bash\nexit 0\n' > "$tmp/bin/ambxst"
+cp "$tmp/bin/ambxst" "$tmp/bin/qs"
+printf '#!/bin/bash\n[[ $1 == -c && $2 == --status ]]\n' > "$tmp/bin/sha256sum"
+chmod +x "$tmp/bin/"*
+./install.sh --desktop <<< y
+[[ ! -e $HOME/.config/fish && -s $HOME/.config/ambxst/binds.json ]]
+./install.sh --all <<< y
+[[ $HOME/.config/fish -ef config/fish && $HOME/.config/hypr -ef desktop/ambxst/config/hypr ]]
+grep -q 'systemctl enable NetworkManager bluetooth' "$HOME/operations"
+grep -q 'pacman .*neovim' "$HOME/operations"
+echo 'Installer checks passed'

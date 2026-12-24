@@ -7,6 +7,7 @@ if [[ ! -f "$HOME/.zinit/bin/zinit.zsh" ]]; then
     git clone https://github.com/zdharma-continuum/zinit "$HOME/.zinit/bin"
 fi
 
+[[ -f "$HOME/.zinit/bin/zinit.zsh" ]] || return 0
 source "$HOME/.zinit/bin/zinit.zsh"
 
 # --------------------------------------

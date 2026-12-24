@@ -18,4 +18,4 @@ bindkey '^[[B' down-line-or-history
 
 
 # Replace Ctrl+R search
-bindkey '^R' __fzf_history
+if (( $+functions[__fzf_history] )); then bindkey '^R' __fzf_history; fi

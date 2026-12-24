@@ -1,12 +1,59 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+install_desktop() {
+	local desktop="$root/desktop/ambxst" walls="$HOME/Pictures/Wallpapers"
+	local display=/etc/systemd/system/display-manager.service app
+	local -a files=("$root/packages/desktop.txt") packages
+	source "$desktop/version.conf"
+	source "$desktop/install.sh"
+	for app in hypr ambxst personal-hypr; do
+		local target="$HOME/.config/$app" src="$desktop/config/$app"
+		if [[ $app == personal-hypr ]]; then src="$root/hyprland"; fi
+		if exists "$target" && [[ ! $target -ef $src ]]; then
+			die "Keeping $target. Use --hyprland for an existing desktop."
+		fi
+	done
+	if [[ $mode == --all ]]; then files+=("$root/packages/core.txt" "$root/packages/development.txt"); fi
+	mapfile -t packages < <(sort -u "${files[@]}")
+	if ! exists "$display"; then packages+=(cosmic-greeter); fi
+	confirm "Install Ambxst $version, Arch and AUR dependencies and enable network/Bluetooth services?" || exit 0
+	sudo pacman -S --needed "${packages[@]}"
+	install_font
+	if ! exists "$walls"; then
+		checkout_pin "$walls" https://github.com/shell-ninja/Wallpapers.git 74b2e52abc242c19a5c3125906623deb12fd9981
+	fi
+	prepare_ambxst
+	link_config "$root/hyprland" "$HOME/.config/personal-hypr"
+	link_config "$desktop/config/ambxst" "$HOME/.config/ambxst"
+	Hyprland --verify-config -c "$desktop/config/hypr/hyprland.lua"
+	link_config "$desktop/config/hypr" "$HOME/.config/hypr"
+	if ! exists "$display"; then
+		sudo systemctl enable cosmic-greeter
+		sudo systemctl set-default graphical.target
+	fi
+	sudo systemctl enable NetworkManager bluetooth
+	echo "Reboot into Hyprland. Reload with Super+Shift+R after Ambxst starts."
+}
 
-echo "[INFO] Installing compositor and portal stack via yay..."
+checkout_pin() {
+	local repo=$1 remote=$2 sha=$3
+	if ! exists "$repo"; then
+		mkdir -p "$(dirname "$repo")"
+		git clone --no-checkout "$remote" "$repo"
+		git -C "$repo" checkout --detach "$sha"
+	fi
+	[[ -d $repo/.git && $(git -C "$repo" rev-parse HEAD) == "$sha" ]] ||
+		die "$repo does not match pin $sha. Preserve your edits and review the version."
+}
 
-yay -S --noconfirm --needed \
-  hyprland \
-  hyprpm \
-  xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk
-
-echo "[OK] Desktop stack installed successfully."
+install_font() (
+	if fc-match -f '%{family}' 'OpenMono Nerd' | grep -q 'OpenMono Nerd'; then return; fi
+	local fonts="$HOME/.local/share/fonts" dir
+	dir=$(mktemp -d)
+	trap 'rm -rf "$dir"' EXIT
+	curl -fsSL https://github.com/anomalyco/openmono/releases/download/v1.002/OpenMonoNerd-1.002.zip -o "$dir/font.zip"
+	echo "77ecbe3fa29248543b679f8a9dbb16707074343dfe06fb42bd233fb5d11549ea  $dir/font.zip" | sha256sum -c -
+	unzip -q "$dir/font.zip" 'OpenMonoNerd-1.002/*.ttf' -d "$dir"
+	mkdir -p "$fonts"
+	cp -r "$dir/OpenMonoNerd-1.002" "$fonts/"
+	fc-cache "$fonts"
+)
