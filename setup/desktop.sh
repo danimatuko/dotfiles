@@ -25,26 +25,36 @@ install_desktop() {
 	if [[ $mode == --all ]]; then files+=("$root/packages/core.txt" "$root/packages/development.txt"); fi
 	mapfile -t packages < <(sort -u "${files[@]}")
 	if ! exists "$display"; then packages+=(cosmic-greeter); fi
-	confirm "Install Ambxst $version, Arch and AUR dependencies and enable network/Bluetooth services?" || exit 0
+	heading "Installation summary"
+	echo "  Hyprland and Ambxst $version · fonts and wallpapers"
+	if [[ $mode == --all ]]; then echo "  Personal configurations, terminal apps and development tools"; fi
+	echo "  ${#packages[@]} packages requested via pacman, plus upstream dependencies (including AUR)"
+	echo "  Enable NetworkManager and Bluetooth at boot"
+	if ! exists "$display"; then echo "  Enable COSMIC Greeter"; fi
+	confirm "Continue?" || exit 0
+	step "Installing packages"
 	sudo pacman -S --needed "${packages[@]}"
 
+	step "Preparing fonts and wallpapers"
 	install_font
 	if ! exists "$walls"; then
 		checkout_pin "$walls" https://github.com/shell-ninja/Wallpapers.git 74b2e52abc242c19a5c3125906623deb12fd9981
 	fi
+	step "Setting up Ambxst"
 	prepare_ambxst
 
+	step "Linking and validating Hyprland"
 	link_config "$root/hyprland" "$HOME/.config/personal-hypr"
 	link_config "$desktop/config/ambxst" "$HOME/.config/ambxst"
 	Hyprland --verify-config -c "$desktop/config/hypr/hyprland.lua"
 	link_config "$desktop/config/hypr" "$HOME/.config/hypr"
 
+	step "Enabling boot services"
 	if ! exists "$display"; then
 		sudo systemctl enable cosmic-greeter
 		sudo systemctl set-default graphical.target
 	fi
 	sudo systemctl enable NetworkManager bluetooth
-	echo "Reboot into Hyprland. Reload with Super+Shift+R after Ambxst starts."
 }
 
 checkout_pin() {

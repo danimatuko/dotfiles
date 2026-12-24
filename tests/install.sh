@@ -10,6 +10,9 @@ chmod 700 "$XDG_RUNTIME_DIR"
 printf '#!/bin/bash\nexit 99\n' > "$tmp/bin/sudo"
 chmod +x "$tmp/bin/sudo"
 echo personal > "$HOME/.bashrc"
+./install.sh <<< 5
+./install.sh <<< $'2\nn'
+[[ ! -e $HOME/.config/fish ]]
 ./install.sh --core <<< n
 grep -q personal "$HOME/.bashrc"
 ./install.sh --core <<< y
@@ -40,11 +43,15 @@ printf '#!/bin/bash\nexit 1\n' > "$tmp/bin/pgrep"
 printf '#!/bin/bash\nexit 99\n' > "$tmp/bin/curl"
 printf '#!/bin/bash\nexit 0\n' > "$tmp/bin/ambxst"
 cp "$tmp/bin/ambxst" "$tmp/bin/qs"
-printf '#!/bin/bash\n[[ $1 == -c && $2 == --status ]]\n' > "$tmp/bin/sha256sum"
+printf '#!/bin/bash\nread -r checksum file\n[[ $1 == -c && $2 == --status && $file == */ambxst ]]\n' > "$tmp/bin/sha256sum"
 chmod +x "$tmp/bin/"*
 ./install.sh --desktop <<< y
 [[ ! -e $HOME/.config/fish && -s $HOME/.config/ambxst/binds.json ]]
-./install.sh --all <<< y
+./install.sh --all <<< y > "$tmp/all.log"
+grep -Fq '[6/6]' "$tmp/all.log"
+./install.sh <<< $'1\ny' > "$tmp/menu.log"
+grep -Fq '[6/6] Linking personal configurations' "$tmp/menu.log"
+grep -q 'Setup complete' "$tmp/menu.log"
 [[ $HOME/.config/fish -ef config/fish && $HOME/.config/hypr -ef desktop/ambxst/config/hypr ]]
 grep -q 'systemctl enable NetworkManager bluetooth' "$HOME/operations"
 grep -q 'pacman .*neovim' "$HOME/operations"
