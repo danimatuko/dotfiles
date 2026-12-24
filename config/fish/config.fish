@@ -9,7 +9,4 @@ if status is-interactive
     if type -q starship
         starship init fish | source
     end
-    # if not set -q ZELLIJ
-    #     zellij -l welcome
-    # end
 end

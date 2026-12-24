@@ -1,2 +1,0 @@
-#!/usr/bin/env bash
-~/.local/bin/notify "Lock disabled" "Hyprlock is disabled" "low" "system-lock-screen" "none" default
