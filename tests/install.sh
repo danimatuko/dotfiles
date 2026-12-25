@@ -10,6 +10,8 @@ chmod 700 "$XDG_RUNTIME_DIR"
 printf '#!/bin/bash\nexit 99\n' > "$tmp/bin/sudo"
 chmod +x "$tmp/bin/sudo"
 echo personal > "$HOME/.bashrc"
+mkdir -p "$HOME/.config/opencode"
+echo local > "$HOME/.config/opencode/service.json"
 ./install.sh <<< 5
 ./install.sh <<< $'2\nn'
 [[ ! -e $HOME/.config/fish ]]
@@ -19,6 +21,12 @@ grep -q personal "$HOME/.bashrc"
 grep -q personal "$HOME"/dotfiles_backup_*/.bashrc
 ./install.sh --core </dev/null
 [[ $HOME/.bashrc -ef config/.bashrc && $HOME/.config/wezterm -ef config/wezterm ]]
+grep -qx local "$HOME/.config/opencode/service.json"
+for file in AGENTS.md cli.json opencode.jsonc commands skills; do
+	[[ -L $HOME/.config/opencode/$file ]]
+	[[ $HOME/.config/opencode/$file -ef config/opencode/$file ]]
+done
+[[ -f $HOME/.config/opencode/skills/commit/SKILL.md ]]
 for path in .tmux.conf .zshrc .config/{zsh,ghostty,kitty,zellij}; do
 	[[ ! -e $HOME/$path && ! -L $HOME/$path ]]
 done
