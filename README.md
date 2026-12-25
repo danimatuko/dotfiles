@@ -31,7 +31,7 @@ The menu uses [Gum](https://github.com/charmbracelet/gum) when available in an i
 
 ## Daily tools
 
-[WezTerm](config/wezterm/) · [Fish](config/fish/) · [Neovim](config/nvim/) · [Hyprland](hyprland/) · [Ambxst](desktop/ambxst/)
+[WezTerm](config/wezterm/) · [Fish](config/fish/) · [Neovim](config/nvim/) · [OpenCode](config/opencode/) · [Hyprland](hyprland/) · [Ambxst](desktop/ambxst/)
 
 See [how the installer works](docs/architecture.md) before changing its behavior.
 

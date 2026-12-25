@@ -7,6 +7,7 @@
 | Terminal font and tabs | [WezTerm](../config/wezterm/wezterm.lua) |
 | Shell shortcuts | [Fish abbreviations](../config/fish/conf.d/abbreviations.fish), [Bash aliases](../config/bash/aliases.sh) |
 | Editor settings | [Neovim](../config/nvim/) |
+| OpenCode settings, global instructions, commands and skills | [OpenCode](../config/opencode/) |
 | App shortcuts, navigation and master layout | [binds.lua](../hyprland/binds.lua) |
 | US/Hebrew input and touchpad | [input.lua](../hyprland/input.lua) |
 | Laptop resolution, scaling and external screens | [monitors.lua](../hyprland/monitors.lua) |

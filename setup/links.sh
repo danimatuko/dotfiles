@@ -33,6 +33,10 @@ link_core() {
 	for app in bash fish wezterm nvim; do
 		link_config "$root/config/$app" "$HOME/.config/$app"
 	done
+	# OpenCode also stores local service files and dependencies here.
+	for file in AGENTS.md cli.json opencode.jsonc commands skills; do
+		link_config "$root/config/opencode/$file" "$HOME/.config/opencode/$file"
+	done
 	for file in .bashrc .gitconfig; do
 		link_config "$root/config/$file" "$HOME/$file"
 	done
