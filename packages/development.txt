@@ -1,5 +1,6 @@
 neovim
 lazygit
+github-cli
 nodejs
 npm
 opencode
