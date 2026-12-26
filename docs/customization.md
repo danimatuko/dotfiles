@@ -4,14 +4,17 @@
 
 | Change | Edit |
 | --- | --- |
-| Terminal font and tabs | [WezTerm](../config/wezterm/wezterm.lua) |
+| Terminal font, tabs and transparency | [WezTerm](../config/wezterm/wezterm.lua) |
 | Shell shortcuts | [Fish abbreviations](../config/fish/conf.d/abbreviations.fish), [Bash aliases](../config/bash/aliases.sh) |
 | Editor settings | [Neovim](../config/nvim/) |
 | OpenCode settings, global instructions, commands and skills | [OpenCode](../config/opencode/) |
+| Git identity and commit-message hook | [.gitconfig](../config/.gitconfig), [conventional-commits](../config/git/hooks/conventional-commits) |
 | Terminal, Qt and cursor settings | [environment.lua](../config/hypr/environment.lua) |
+| USB automount and login sound | [autostart.lua](../config/hypr/autostart.lua) |
 | App shortcuts, navigation and master layout | [binds.lua](../config/hypr/binds.lua) |
 | US/Hebrew input and touchpad | [input.lua](../config/hypr/input.lua) |
 | Laptop resolution, scaling and external screens | [monitors.lua](../config/hypr/monitors.lua) |
+| Window opacity, shadows and blur | [decoration.lua](../config/hypr/decoration.lua) |
 | Main Hyprland file and imports | [hyprland.lua](../config/hypr/hyprland.lua) |
 | Bar, dock and appearance | [Ambxst settings](../desktop/ambxst/config/ambxst/config/) |
 | Apps installed on a fresh machine | [Package lists](../packages/) |

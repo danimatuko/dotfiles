@@ -6,7 +6,7 @@
 
 | Script | Responsibility |
 | --- | --- |
-| [links.sh](../setup/links.sh) | Personal app links, commands, backups and Hyprland overrides |
+| [links.sh](../setup/links.sh) | Personal app and Git hook links, commands, backups and Hyprland overrides |
 | [desktop.sh](../setup/desktop.sh) | Arch packages, fonts, wallpapers, [Ambxst installation](../desktop/ambxst/install.sh) and boot services |
 
 `--all` runs desktop setup first, includes the core and development package lists, then links personal configs. The Ambxst entrypoint already loads the shared Hyprland preferences.
