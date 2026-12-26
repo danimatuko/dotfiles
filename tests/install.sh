@@ -85,6 +85,7 @@ cp "$tmp/bin/ambxst" "$tmp/bin/qs"
 printf '#!/bin/bash\nread -r checksum file\n[[ $1 == -c && $2 == --status && $file == */ambxst ]]\n' > "$tmp/bin/sha256sum"
 chmod +x "$tmp/bin/"*
 ./install.sh --desktop <<< y
+grep -q 'pacman .*libcanberra .*sound-theme-freedesktop' "$HOME/operations"
 [[ $HOME/.config/hypr/hyprland.lua -ef config/hypr/hyprland.lua ]]
 ./install.sh --hyprland </dev/null
 [[ ! -e $HOME/.config/fish && -s $HOME/.config/ambxst/binds.json ]]

@@ -15,8 +15,11 @@ blueman
 pipewire
 pipewire-pulse
 wireplumber
+libcanberra
+sound-theme-freedesktop
 wezterm
 dolphin
+udiskie
 obsidian
 vivaldi
 playerctl
