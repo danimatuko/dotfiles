@@ -13,8 +13,8 @@ From the repository directory, run:
 ./install.sh --hyprland
 ```
 
-1. **Core** links your application settings and executable commands. Install the apps separately. Check the identity in [`.gitconfig`](../config/.gitconfig) before accepting that link.
-2. **Hyprland** links `environment.lua`, `binds.lua`, `input.lua` and `monitors.lua` from [`config/hypr/`](../config/hypr/) into `~/.config/hypr/`. It offers to load them in an existing regular `hyprland.lua` and validates a temporary copy first. For a generated entrypoint, add the printed imports to its persistent overrides.
+1. **Core** links your application settings, executable commands and the [conventional-commits Git hook](../config/git/hooks/conventional-commits). Install the apps separately. Check the identity in [`.gitconfig`](../config/.gitconfig) before accepting that link.
+2. **Hyprland** links `environment.lua`, `autostart.lua`, `binds.lua`, `input.lua`, `monitors.lua` and `decoration.lua` from [`config/hypr/`](../config/hypr/) into `~/.config/hypr/`. It offers to load `environment`, `binds`, `input` and `monitors` in an existing regular `hyprland.lua` and validates a temporary copy first. For a generated entrypoint, add the printed imports to its persistent overrides. Ambxst’s entrypoint also loads `autostart` and `decoration`.
 
 Keep the checkout in place. Matching links are skipped on subsequent runs. When prompted to replace an existing entry, choose **No** to keep it or **Yes** to back it up first.
 
