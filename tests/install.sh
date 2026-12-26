@@ -30,6 +30,8 @@ done
 for path in .tmux.conf .zshrc .config/{zsh,ghostty,kitty,zellij}; do
 	[[ ! -e $HOME/$path && ! -L $HOME/$path ]]
 done
+[[ $HOME/.config/git/hooks/conventional-commits -ef config/git/hooks/conventional-commits ]]
+[[ -x $HOME/.config/git/hooks/conventional-commits ]]
 [[ ! -e $HOME/.config/hypr && ! -e $HOME/.config/ambxst ]]
 
 entry="$HOME/.config/hypr/hyprland.lua"

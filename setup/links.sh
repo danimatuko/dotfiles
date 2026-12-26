@@ -40,6 +40,7 @@ link_core() {
 	for file in .bashrc .gitconfig; do
 		link_config "$root/config/$file" "$HOME/$file"
 	done
+	link_config "$root/config/git/hooks/conventional-commits" "$HOME/.config/git/hooks/conventional-commits"
 	for file in "$root"/bin/*; do
 		[[ -f $file && -x $file && ! -L $file ]] || continue
 		link_config "$file" "$HOME/.local/bin/${file##*/}"

@@ -7,3 +7,6 @@
 	defaultBranch = main
 [fetch]
 	prune = true
+[hook "conventional-commits"]
+	command = ~/.config/git/hooks/conventional-commits
+	event = commit-msg
