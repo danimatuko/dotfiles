@@ -48,11 +48,16 @@ link_core() {
 
 link_hyprland() {
 	local entry="$HOME/.config/hypr/hyprland.lua"
+	local src="$root/config/hyprland" dest="$HOME/.config/personal-hypr"
 	local line='dofile(os.getenv("HOME") .. "/.config/personal-hypr/init.lua")'
-	if exists "$HOME/.config/personal-hypr" && [[ ! $HOME/.config/personal-hypr -ef $root/hyprland ]]; then
-		die "Existing ~/.config/personal-hypr is unmanaged."
+	if exists "$dest" && [[ ! $dest -ef $src ]]; then
+		# Only migrate the old installer link from this checkout.
+		[[ -L $dest && $(readlink -- "$dest") == "$root/hyprland" ]] ||
+			die "Existing ~/.config/personal-hypr is unmanaged."
 	fi
-	link_config "$root/hyprland" "$HOME/.config/personal-hypr"
+	link_config "$src" "$dest"
+	# Declining migration must also skip the import.
+	[[ $dest -ef $src ]] || return 0
 	if [[ ! -f $entry || -L $entry || -L ${entry%/*} ]]; then
 		echo "Add this line last in your desktop's Hyprland Lua overrides:"
 		echo "$line"

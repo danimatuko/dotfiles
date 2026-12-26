@@ -13,7 +13,7 @@
 
 ## What travels between desktops?
 
-Keep personal app settings in [`config/`](../config/) and shared Lua preferences in [`hyprland/`](../hyprland/). Desktop-specific commands belong in [`desktop/ambxst/`](../desktop/ambxst/). For example, Ambxst sets `WEZTERM_THEME_FILE`; WezTerm falls back to its defaults when that variable is absent.
+Keep personal app settings in [`config/`](../config/), including shared Hyprland preferences in [`config/hyprland/`](../config/hyprland/). The `--hyprland`, `--desktop` and `--all` modes link that folder to `~/.config/personal-hypr`. Desktop-specific commands belong in [`desktop/ambxst/`](../desktop/ambxst/). For example, Ambxst sets `WEZTERM_THEME_FILE`; WezTerm falls back to its defaults when that variable is absent.
 
 The [Ambxst pin](../desktop/ambxst/version.conf) identifies a source commit and release binaries. Arch packages and secondary dependencies can still change. Test upgrades in a branch before updating the pin.
 
