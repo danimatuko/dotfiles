@@ -12,7 +12,9 @@ From the repository directory, run:
 ```
 
 1. **Core** links your application settings and executable commands. Install the apps separately. Check the identity in [`.gitconfig`](../config/.gitconfig) before accepting that link.
-2. **Hyprland** links your Lua preferences and offers to append an import to a regular `~/.config/hypr/hyprland.lua`. The installer validates a temporary copy before replacing the original.
+2. **Hyprland** links `~/.config/personal-hypr` to [`config/hyprland/`](../config/hyprland/) and offers to append an import to a regular `~/.config/hypr/hyprland.lua`. The installer validates a temporary copy before replacing the original.
+
+**Upgrading from the old `hyprland/` folder?** Run `./install.sh --hyprland` before reloading Hyprland. Accept the prompt to back up and replace the old link. The Lua import stays the same.
 
 For a generated or symlinked config, put this line **last** in the desktop’s persistent Lua overrides:
 

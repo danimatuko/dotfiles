@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Where to edit](customization.md)
 
-**Super** is the Windows key. These are the [personal overrides](../hyprland/binds.lua). Run `hyprctl binds` to see every active binding.
+**Super** is the Windows key. These are the [personal overrides](../config/hyprland/binds.lua). Run `hyprctl binds` to see every active binding.
 
 | Keys | Action |
 | --- | --- |

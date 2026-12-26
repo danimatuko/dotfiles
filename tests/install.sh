@@ -33,12 +33,26 @@ done
 [[ ! -e $HOME/.config/hypr && ! -e $HOME/.config/ambxst ]]
 
 entry="$HOME/.config/hypr/hyprland.lua"
+prefs="$HOME/.config/personal-hypr"
 mkdir -p "${entry%/*}"
 echo '-- other shell' > "$entry"
 ./install.sh --hyprland <<< y
+[[ -L $prefs && $prefs -ef config/hyprland ]]
 ./install.sh --hyprland </dev/null
 [[ $(grep -c personal-hypr "$entry") == 1 ]]
 grep -q 'other shell' "$entry"
+
+# Only the previous installer link can be migrated, and only with consent.
+ln -sfnT "$tmp/unmanaged" "$prefs"
+if ./install.sh --hyprland <<< y &>/dev/null; then exit 1; fi
+[[ $(readlink "$prefs") == "$tmp/unmanaged" ]]
+ln -sfnT "$PWD/hyprland" "$prefs"
+./install.sh --hyprland <<< n
+[[ $(readlink "$prefs") == "$PWD/hyprland" ]]
+./install.sh --hyprland <<< y
+[[ $prefs -ef config/hyprland && $(grep -c personal-hypr "$entry") == 1 ]]
+[[ $(readlink "$HOME"/dotfiles_backup_*/.config/personal-hypr) == "$PWD/hyprland" ]]
+
 echo 'invalid lua!' > "$entry"
 if ./install.sh --hyprland <<< y &>/dev/null; then exit 1; fi
 [[ $(<"$entry") == 'invalid lua!' ]]
@@ -57,6 +71,7 @@ cp "$tmp/bin/ambxst" "$tmp/bin/qs"
 printf '#!/bin/bash\nread -r checksum file\n[[ $1 == -c && $2 == --status && $file == */ambxst ]]\n' > "$tmp/bin/sha256sum"
 chmod +x "$tmp/bin/"*
 ./install.sh --desktop <<< y
+[[ $HOME/.config/personal-hypr -ef config/hyprland ]]
 [[ ! -e $HOME/.config/fish && -s $HOME/.config/ambxst/binds.json ]]
 ./install.sh --all <<< y > "$tmp/all.log"
 grep -Fq '[6/6]' "$tmp/all.log"
