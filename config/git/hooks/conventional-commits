@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Git commit-msg hook: validate the subject, leaving the body and trailers alone.
+set -eu
+export LC_ALL=C
+
+message=$(git stripspace --strip-comments < "$1")
+subject=${message%%$'\n'*}
+
+# Preserve Git's own merge and revert subjects.
+case "$subject" in
+  "Merge "*) if git rev-parse -q --verify MERGE_HEAD >/dev/null; then exit 0; fi ;;
+  'Revert "'*'"') if [[ $message == *$'\nThis reverts commit '* ]]; then exit 0; fi ;;
+esac
+
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+scope='[a-z0-9][a-z0-9._/-]*'
+pattern="^($types)(\\($scope\\))?!?: [^[:space:]]"
+if [[ $subject =~ $pattern ]]; then
+  exit 0
+fi
+
+cat >&2 <<EOF
+Invalid commit subject. Use type: description or type(scope): description.
+Types: ${types//|/, }
+Optional scope: lowercase letters, digits, dots, underscores, slashes or hyphens.
+Examples:
+  docs: update the installation guide
+  fix(docker): correct volume permissions
+  feat(api)!: remove the legacy endpoint
+  revert(auth): restore the previous login flow
+EOF
+exit 1

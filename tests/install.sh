@@ -30,6 +30,8 @@ done
 for path in .tmux.conf .zshrc .config/{zsh,ghostty,kitty,zellij}; do
 	[[ ! -e $HOME/$path && ! -L $HOME/$path ]]
 done
+[[ $HOME/.config/git/hooks/conventional-commits -ef config/git/hooks/conventional-commits ]]
+[[ -x $HOME/.config/git/hooks/conventional-commits ]]
 [[ ! -e $HOME/.config/hypr && ! -e $HOME/.config/ambxst ]]
 
 entry="$HOME/.config/hypr/hyprland.lua"
@@ -41,7 +43,7 @@ echo '-- custom input' > "${entry%/*}/input.lua"
 grep -q 'custom input' "${entry%/*}/input.lua"
 if grep -q 'require' "$entry"; then exit 1; fi
 ./install.sh --hyprland <<< $'y\ny'
-for file in environment.lua binds.lua input.lua monitors.lua; do
+for file in environment.lua autostart.lua binds.lua input.lua monitors.lua decoration.lua; do
 	[[ ${entry%/*}/$file -ef config/hypr/$file ]]
 done
 grep -q 'custom input' "$HOME"/dotfiles_backup_*/.config/hypr/input.lua
