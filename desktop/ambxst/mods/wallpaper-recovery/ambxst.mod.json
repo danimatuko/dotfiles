@@ -1,0 +1,9 @@
+{
+    "manifestVersion": 1,
+    "id": "local.wallpaper-recovery",
+    "name": "Wallpaper recovery",
+    "version": "1.0.0",
+    "description": "Restore wallpaper management when its screen disconnects.",
+    "compatibility": { "api": 1, "ambxst": "1.4.2" },
+    "operations": [{ "type": "patch", "source": "recovery.patch" }]
+}

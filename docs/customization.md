@@ -25,3 +25,13 @@ Closing the lid moves workspaces off `eDP-1` only when another physical, indepen
 **Screen stuck off?** Press `Super+Ctrl+F12` to enable and wake `eDP-1`, even while locked. This override lasts until the next lid close or config reload.
 
 Run `lua tests/monitors.lua` from the repository root to simulate docking and undocking without touching the running desktop.
+
+If disconnecting the screen that manages Ambxst wallpapers leaves a black background, install the local mod once from the repository root (Ambxst 1.4.2):
+
+```bash
+ambxst mods install "$PWD/desktop/ambxst/mods/wallpaper-recovery"
+ambxst mods enable local.wallpaper-recovery
+ambxst reload
+```
+
+To undo, run `ambxst mods disable local.wallpaper-recovery` and reload Ambxst.

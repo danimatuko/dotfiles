@@ -1,0 +1,38 @@
+diff --git a/shell.qml b/shell.qml
+--- a/shell.qml
++++ b/shell.qml
+@@ -44,6 +44,24 @@
+             active: true
+             required property ShellScreen modelData
+             sourceComponent: Wallpaper {
+                 screen: wallpaperLoader.modelData
+             }
++
++            // Let screen removal finish before electing a new manager.
++            Connections {
++                target: Quickshell
++                function onScreensChanged() {
++                    recovery.restart();
++                }
++            }
++            Timer {
++                id: recovery
++                interval: 250
++                onTriggered: {
++                    if (!GlobalStates.wallpaperManager) {
++                        wallpaperLoader.active = false;
++                        wallpaperLoader.active = true;
++                    }
++                }
++            }
+         }
+diff --git a/modules/widgets/dashboard/wallpapers/Wallpaper.qml b/modules/widgets/dashboard/wallpapers/Wallpaper.qml
+--- a/modules/widgets/dashboard/wallpapers/Wallpaper.qml
++++ b/modules/widgets/dashboard/wallpapers/Wallpaper.qml
+@@ -500,4 +500,6 @@
+     Component.onDestruction: {
++        if (GlobalStates.wallpaperManager === wallpaper)
++            GlobalStates.wallpaperManager = null;
+         if (currentScreenName && GlobalStates.screenWallpapers[currentScreenName] === wallpaper)
+             delete GlobalStates.screenWallpapers[currentScreenName];
+     }
