@@ -66,9 +66,3 @@ bind("XF86AudioPrev", exec("playerctl previous"), { locked = true })
 bind("XF86AudioNext", exec("playerctl next"), { locked = true })
 bind("XF86WLAN", exec([[sh -c 'if [ "$(LC_ALL=C nmcli radio wifi)" = enabled ]; then nmcli radio wifi off; else nmcli radio wifi on; fi']]), { locked = true })
 bind("XF86Refresh", exec("wtype -k F5"))
-
-return function(shell)
-    for key, command in pairs(shell) do
-        super(key, exec(command))
-    end
-end

@@ -33,29 +33,43 @@ done
 [[ ! -e $HOME/.config/hypr && ! -e $HOME/.config/ambxst ]]
 
 entry="$HOME/.config/hypr/hyprland.lua"
-prefs="$HOME/.config/personal-hypr"
 mkdir -p "${entry%/*}"
 echo '-- other shell' > "$entry"
-./install.sh --hyprland <<< y
-[[ -L $prefs && $prefs -ef config/hyprland ]]
-./install.sh --hyprland </dev/null
-[[ $(grep -c personal-hypr "$entry") == 1 ]]
-grep -q 'other shell' "$entry"
-
-# Only the previous installer link can be migrated, and only with consent.
-ln -sfnT "$tmp/unmanaged" "$prefs"
-if ./install.sh --hyprland <<< y &>/dev/null; then exit 1; fi
-[[ $(readlink "$prefs") == "$tmp/unmanaged" ]]
-ln -sfnT "$PWD/hyprland" "$prefs"
+echo 'dofile(os.getenv("HOME") .. "/.config/personal-hypr/init.lua")' >> "$entry"
+echo '-- custom input' > "${entry%/*}/input.lua"
 ./install.sh --hyprland <<< n
-[[ $(readlink "$prefs") == "$PWD/hyprland" ]]
-./install.sh --hyprland <<< y
-[[ $prefs -ef config/hyprland && $(grep -c personal-hypr "$entry") == 1 ]]
-[[ $(readlink "$HOME"/dotfiles_backup_*/.config/personal-hypr) == "$PWD/hyprland" ]]
+grep -q 'custom input' "${entry%/*}/input.lua"
+if grep -q 'require' "$entry"; then exit 1; fi
+./install.sh --hyprland <<< $'y\ny'
+for file in environment.lua binds.lua input.lua monitors.lua; do
+	[[ ${entry%/*}/$file -ef config/hypr/$file ]]
+done
+grep -q 'custom input' "$HOME"/dotfiles_backup_*/.config/hypr/input.lua
+./install.sh --hyprland </dev/null
+[[ $(grep -c 'require("binds")' "$entry") == 1 ]]
+[[ $(grep -c 'require("environment")' "$entry") == 1 ]]
+grep -q 'other shell' "$entry"
 
 echo 'invalid lua!' > "$entry"
 if ./install.sh --hyprland <<< y &>/dev/null; then exit 1; fi
 [[ $(<"$entry") == 'invalid lua!' ]]
+
+# Upgrade the old Ambxst directory link without touching other desktops.
+export HOME="$tmp/upgrade"
+mkdir -p "$HOME/.config"
+dir="$HOME/.config/hypr"
+old="$PWD/desktop/ambxst/config/hypr"
+ln -s "$tmp/unmanaged" "$dir"
+if ./install.sh --hyprland <<< y &>/dev/null; then exit 1; fi
+[[ $(readlink "$dir") == "$tmp/unmanaged" ]]
+ln -sfnT "$old" "$dir"
+Hyprland --verify-config -c "$dir/hyprland.lua"
+./install.sh --hyprland <<< n
+[[ $(readlink "$dir") == "$old" ]]
+./install.sh --hyprland <<< y
+[[ $dir -ef config/hypr ]]
+[[ $(readlink "$HOME"/dotfiles_backup_*/.config/hypr) == "$old" ]]
+./install.sh --hyprland </dev/null
 
 # Exercise the Arch flow without privilege, network or real service changes.
 export HOME="$tmp/arch"
@@ -71,14 +85,15 @@ cp "$tmp/bin/ambxst" "$tmp/bin/qs"
 printf '#!/bin/bash\nread -r checksum file\n[[ $1 == -c && $2 == --status && $file == */ambxst ]]\n' > "$tmp/bin/sha256sum"
 chmod +x "$tmp/bin/"*
 ./install.sh --desktop <<< y
-[[ $HOME/.config/personal-hypr -ef config/hyprland ]]
+[[ $HOME/.config/hypr/hyprland.lua -ef config/hypr/hyprland.lua ]]
+./install.sh --hyprland </dev/null
 [[ ! -e $HOME/.config/fish && -s $HOME/.config/ambxst/binds.json ]]
 ./install.sh --all <<< y > "$tmp/all.log"
 grep -Fq '[6/6]' "$tmp/all.log"
 ./install.sh <<< $'1\ny' > "$tmp/menu.log"
 grep -Fq '[6/6] Linking personal configurations' "$tmp/menu.log"
 grep -q 'Setup complete' "$tmp/menu.log"
-[[ $HOME/.config/fish -ef config/fish && $HOME/.config/hypr -ef desktop/ambxst/config/hypr ]]
+[[ $HOME/.config/fish -ef config/fish && $HOME/.config/hypr -ef config/hypr ]]
 grep -q 'systemctl enable NetworkManager bluetooth' "$HOME/operations"
 grep -q 'pacman .*neovim' "$HOME/operations"
 echo 'Installer checks passed'

@@ -15,8 +15,13 @@ local panel = {
 local function has_external()
 	for _, monitor in ipairs(hl.get_monitors()) do
 		-- Hyprland creates a virtual FALLBACK output when the last screen goes away.
-		if monitor.name ~= panel.output and monitor.name ~= "FALLBACK"
-			and monitor.enabled and monitor.dpms_status and not monitor.is_mirror then
+		if
+				monitor.name ~= panel.output
+				and monitor.name ~= "FALLBACK"
+				and monitor.enabled
+				and monitor.dpms_status
+				and not monitor.is_mirror
+		then
 			local hardware = monitor.hardware_details
 			if hardware and hardware.backend == "drm" then
 				return true

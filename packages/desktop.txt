@@ -7,6 +7,7 @@ jq
 fontconfig
 hyprland
 quickshell
+qt6ct
 networkmanager
 bluez
 bluez-utils

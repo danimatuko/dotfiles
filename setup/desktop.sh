@@ -3,10 +3,10 @@
 
 check_desktop_targets() {
 	local app target src
-	for app in hypr ambxst personal-hypr; do
+	for app in hypr ambxst; do
 		target="$HOME/.config/$app"
 		src="$desktop/config/$app"
-		if [[ $app == personal-hypr ]]; then src="$root/config/hyprland"; fi
+		if [[ $app == hypr ]]; then src="$root/config/hypr"; fi
 		if exists "$target" && [[ ! $target -ef $src ]]; then
 			die "Keeping $target. Use --hyprland for an existing desktop."
 		fi
@@ -44,10 +44,9 @@ install_desktop() {
 	prepare_ambxst
 
 	step "Linking and validating Hyprland"
-	link_config "$root/config/hyprland" "$HOME/.config/personal-hypr"
 	link_config "$desktop/config/ambxst" "$HOME/.config/ambxst"
-	Hyprland --verify-config -c "$desktop/config/hypr/hyprland.lua"
-	link_config "$desktop/config/hypr" "$HOME/.config/hypr"
+	Hyprland --verify-config -c "$root/config/hypr/hyprland.lua"
+	link_config "$root/config/hypr" "$HOME/.config/hypr"
 
 	step "Enabling boot services"
 	if ! exists "$display"; then

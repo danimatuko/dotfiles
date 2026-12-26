@@ -33,7 +33,7 @@ local function reload()
 		end
 	end }
 	disabled = nil
-	assert(loadfile("config/hyprland/monitors.lua", "t", { hl = hl, io = io, ipairs = ipairs }))()
+	assert(loadfile("config/hypr/monitors.lua", "t", { hl = hl, io = io, ipairs = ipairs }))()
 end
 
 local function settle()
