@@ -19,3 +19,9 @@
 **Before editing:** `readlink -f ~/.config/wezterm` shows which directory is active. If you kept an existing config during installation, edits to the repository copy may have no effect.
 
 **Changing laptops?** Check output names with `hyprctl monitors`. The current `eDP-1` rule requests 2880×1800 at 120 Hz and 1.5 scale. Other displays use their preferred modes.
+
+Closing the lid moves workspaces off `eDP-1` only when another physical, independent display is active. Opening the lid or unplugging the last external display restores the panel. Hyprland checks `/proc/acpi/button/lid/LID0/state` on reload and when displays connect or disconnect. Adjust that path if your laptop uses a different lid device. System sleep and the session lock keep their existing settings.
+
+**Screen stuck off?** Press `Super+Ctrl+F12` to enable and wake `eDP-1`, even while locked. This override lasts until the next lid close or config reload.
+
+Run `lua tests/monitors.lua` from the repository root to simulate docking and undocking without touching the running desktop.
