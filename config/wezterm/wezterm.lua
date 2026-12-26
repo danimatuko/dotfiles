@@ -10,6 +10,7 @@ end
 return {
 	font = wezterm.font("OpenMono Nerd"),
 	font_size = 13.0,
+	window_background_opacity = 0.95,
 	enable_tab_bar = false,
 	colors = colors,
 }
