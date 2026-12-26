@@ -58,7 +58,7 @@ link_hyprland() {
 	fi
 	if [[ $entry -ef $src/hyprland.lua ]]; then return; fi
 	[[ ! -L $dir ]] || die "Keeping symlinked $dir. Edit its source instead."
-	for file in environment.lua binds.lua input.lua monitors.lua; do
+	for file in environment.lua autostart.lua binds.lua input.lua monitors.lua decoration.lua; do
 		link_config "$src/$file" "$dir/$file"
 		[[ $dir/$file -ef $src/$file ]] || return 0
 	done
