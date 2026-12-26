@@ -8,10 +8,11 @@
 | Shell shortcuts | [Fish abbreviations](../config/fish/conf.d/abbreviations.fish), [Bash aliases](../config/bash/aliases.sh) |
 | Editor settings | [Neovim](../config/nvim/) |
 | OpenCode settings, global instructions, commands and skills | [OpenCode](../config/opencode/) |
-| App shortcuts, navigation and master layout | [binds.lua](../config/hyprland/binds.lua) |
-| US/Hebrew input and touchpad | [input.lua](../config/hyprland/input.lua) |
-| Laptop resolution, scaling and external screens | [monitors.lua](../config/hyprland/monitors.lua) |
-| Ambxst launcher, lock and wallpaper shortcuts | [hyprland.lua](../desktop/ambxst/config/hypr/hyprland.lua) |
+| Terminal, Qt and cursor settings | [environment.lua](../config/hypr/environment.lua) |
+| App shortcuts, navigation and master layout | [binds.lua](../config/hypr/binds.lua) |
+| US/Hebrew input and touchpad | [input.lua](../config/hypr/input.lua) |
+| Laptop resolution, scaling and external screens | [monitors.lua](../config/hypr/monitors.lua) |
+| Main Hyprland file and imports | [hyprland.lua](../config/hypr/hyprland.lua) |
 | Bar, dock and appearance | [Ambxst settings](../desktop/ambxst/config/ambxst/config/) |
 | Apps installed on a fresh machine | [Package lists](../packages/) |
 | Ambxst release and binary checksums | [version.conf](../desktop/ambxst/version.conf) |

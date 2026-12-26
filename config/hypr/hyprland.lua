@@ -1,0 +1,6 @@
+require("ambxst")
+require("environment")
+require("autostart")
+require("binds")
+require("input")
+require("monitors")

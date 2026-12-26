@@ -47,29 +47,35 @@ link_core() {
 }
 
 link_hyprland() {
-	local entry="$HOME/.config/hypr/hyprland.lua"
-	local src="$root/config/hyprland" dest="$HOME/.config/personal-hypr"
-	local line='dofile(os.getenv("HOME") .. "/.config/personal-hypr/init.lua")'
-	if exists "$dest" && [[ ! $dest -ef $src ]]; then
-		# Only migrate the old installer link from this checkout.
-		[[ -L $dest && $(readlink -- "$dest") == "$root/hyprland" ]] ||
-			die "Existing ~/.config/personal-hypr is unmanaged."
-	fi
-	link_config "$src" "$dest"
-	# Declining migration must also skip the import.
-	[[ $dest -ef $src ]] || return 0
-	if [[ ! -f $entry || -L $entry || -L ${entry%/*} ]]; then
-		echo "Add this line last in your desktop's Hyprland Lua overrides:"
-		echo "$line"
+	local dir="$HOME/.config/hypr" src="$root/config/hypr" file
+	local entry="$dir/hyprland.lua"
+	local line='require("environment"); require("binds"); require("input"); require("monitors")'
+	# Only migrate the previous desktop link from this checkout.
+	if [[ -L $dir && $(readlink -- "$dir") == "$root/desktop/ambxst/config/hypr" ]]; then
+		Hyprland --verify-config -c "$src/hyprland.lua"
+		link_config "$src" "$dir"
 		return
 	fi
-	if grep -Fq '/.config/personal-hypr/init.lua' "$entry"; then return; fi
+	if [[ $entry -ef $src/hyprland.lua ]]; then return; fi
+	[[ ! -L $dir ]] || die "Keeping symlinked $dir. Edit its source instead."
+	for file in environment.lua binds.lua input.lua monitors.lua; do
+		link_config "$src/$file" "$dir/$file"
+		[[ $dir/$file -ef $src/$file ]] || return 0
+	done
+	if [[ ! -f $entry || -L $entry ]]; then
+		echo "Add to your Hyprland Lua config: $line"
+		return
+	fi
+	if grep -Fqx "$line" "$entry"; then return; fi
 	confirm "Back up $entry and append personal overrides?" || { echo "$line"; return 0; }
 	# Validate beside the entrypoint so that relative Lua imports still work.
 	(
 		candidate=$(mktemp --suffix=.lua "${entry%/*}/.personal.XXXXXX")
 		trap 'rm -f "$candidate"' EXIT
-		cp -p "$entry" "$candidate"
+		awk -v old='dofile(os.getenv("HOME") .. "/.config/personal-hypr/init.lua")' \
+			-v previous='hl.env("TERMINAL", "wezterm"); require("binds"); require("input"); require("monitors")' \
+			'$0 != old && $0 != previous' "$entry" > "$candidate"
+		chmod --reference="$entry" "$candidate"
 		printf '\n%s\n' "$line" >> "$candidate"
 		Hyprland --verify-config -c "$candidate" || die "Validation failed; original config unchanged."
 		backup_file "$entry"

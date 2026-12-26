@@ -1,0 +1,1 @@
+../../desktop/ambxst/config/hypr/ambxst.lua

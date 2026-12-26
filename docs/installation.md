@@ -4,6 +4,8 @@
 
 ## Keep an existing desktop
 
+If your previous Ambxst installation linked `~/.config/hypr` to `desktop/ambxst/config/hypr`, run `./install.sh --hyprland` after updating. Accept the backup prompt to switch to `config/hypr/`. The old entrypoint forwards to the new file until you switch. The old `~/.config/personal-hypr` link is no longer used.
+
 From the repository directory, run:
 
 ```bash
@@ -12,15 +14,7 @@ From the repository directory, run:
 ```
 
 1. **Core** links your application settings and executable commands. Install the apps separately. Check the identity in [`.gitconfig`](../config/.gitconfig) before accepting that link.
-2. **Hyprland** links `~/.config/personal-hypr` to [`config/hyprland/`](../config/hyprland/) and offers to append an import to a regular `~/.config/hypr/hyprland.lua`. The installer validates a temporary copy before replacing the original.
-
-**Upgrading from the old `hyprland/` folder?** Run `./install.sh --hyprland` before reloading Hyprland. Accept the prompt to back up and replace the old link. The Lua import stays the same.
-
-For a generated or symlinked config, put this line **last** in the desktop’s persistent Lua overrides:
-
-```lua
-dofile(os.getenv("HOME") .. "/.config/personal-hypr/init.lua")
-```
+2. **Hyprland** links `environment.lua`, `binds.lua`, `input.lua` and `monitors.lua` from [`config/hypr/`](../config/hypr/) into `~/.config/hypr/`. It offers to load them in an existing regular `hyprland.lua` and validates a temporary copy first. For a generated entrypoint, add the printed imports to its persistent overrides.
 
 Keep the checkout in place. Matching links are skipped on subsequent runs. When prompted to replace an existing entry, choose **No** to keep it or **Yes** to back it up first.
 

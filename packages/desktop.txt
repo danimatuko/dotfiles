@@ -7,6 +7,7 @@ jq
 fontconfig
 hyprland
 quickshell
+qt6ct
 networkmanager
 bluez
 bluez-utils
@@ -14,8 +15,11 @@ blueman
 pipewire
 pipewire-pulse
 wireplumber
+libcanberra
+sound-theme-freedesktop
 wezterm
 dolphin
+udiskie
 obsidian
 vivaldi
 playerctl
