@@ -42,14 +42,25 @@ local function lid_closed()
 end
 
 local force_panel = false
-local function restore_panel()
+local function wake_panel()
+	if not panel.disabled then
+		hl.dispatch(hl.dsp.dpms({ monitor = panel.output, action = "on" }))
+	end
+end
+
+local function restore_panel(cycle)
 	panel.disabled = false
 	hl.monitor(panel)
 	-- Wake the panel after it rejoins the layout, including after suspend.
 	hl.timer(function()
 		local monitor = hl.get_monitor(panel.output)
-		if not panel.disabled and monitor and monitor.enabled and not monitor.dpms_status then
-			hl.dispatch(hl.dsp.dpms({ monitor = panel.output, action = "on" }))
+		if panel.disabled or not monitor or not monitor.enabled then return end
+		if not monitor.dpms_status then
+			wake_panel()
+		elseif cycle then
+			-- After suspend DPMS can report "on" while the panel is black.
+			hl.dispatch(hl.dsp.dpms({ monitor = panel.output, action = "off" }))
+			hl.timer(wake_panel, { timeout = 1200, type = "oneshot" })
 		end
 	end, { timeout = 500, type = "oneshot" })
 end
@@ -89,7 +100,7 @@ hl.bind(close, function()
 	configure_panel(true)
 end, switch)
 
-hl.bind(open, restore_panel, switch)
+hl.bind(open, function() restore_panel() end, switch)
 
 -- A dock can disappear without a lid event. Read the current outputs after
 -- Hyprland finishes the change, including when unplug and lid-open overlap.
@@ -104,5 +115,5 @@ hl.on("monitor.added", hotplug)
 -- Manual recovery even if the lid sensor or display detection gets stuck.
 hl.bind("SUPER + CTRL + F12", function()
 	force_panel = true
-	restore_panel()
+	restore_panel(true)
 end, { locked = true, submap_universal = true })

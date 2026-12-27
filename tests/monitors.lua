@@ -20,7 +20,7 @@ local hl = {
 	on = function(event, callback) events[event] = callback end,
 	timer = function(callback, options)
 		assert(options.type == "oneshot")
-		table.insert(timers, callback)
+		table.insert(timers, { callback = callback, timeout = options.timeout })
 	end,
 	dsp = { dpms = function(args) return args end },
 	dispatch = function(args) wake = args end,
@@ -39,7 +39,7 @@ end
 local function settle()
 	local pending = timers
 	timers = {}
-	for _, callback in ipairs(pending) do callback() end
+	for _, timer in ipairs(pending) do timer.callback() end
 end
 
 local function screen(name, backend)
@@ -79,6 +79,15 @@ lid = "open"
 binds["switch:off:Lid Switch"]()
 settle()
 assert(disabled == false and not wake, "do not toggle an already powered panel")
+
+-- After suspend the panel can be black even when DPMS reports it as on.
+binds["SUPER + CTRL + F12"]()
+settle()
+assert(wake and wake.monitor == panel.name and wake.action == "off", "manual recovery should cycle eDP-1")
+assert(#timers == 1 and timers[1].timeout >= 1000, "leave the panel off for at least a second")
+settle()
+assert(wake.monitor == panel.name and wake.action == "on", "always finish the cycle by waking eDP-1")
+wake = nil
 
 lid = "closed"
 for _, field in ipairs({ "enabled", "dpms_status", "is_mirror" }) do

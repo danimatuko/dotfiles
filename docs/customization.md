@@ -26,7 +26,7 @@
 
 Closing the lid moves workspaces off `eDP-1` only when another physical, independent display is active. Opening the lid or unplugging the last external display restores the panel. Hyprland checks `/proc/acpi/button/lid/LID0/state` on reload and when displays connect or disconnect. Adjust that path if your laptop uses a different lid device. System sleep and the session lock keep their existing settings.
 
-**Screen stuck off?** Press `Super+Ctrl+F12` to enable and wake `eDP-1`, even while locked. This override lasts until the next lid close or config reload.
+**Screen stuck off?** Press `Super+Ctrl+F12` once and wait about three seconds. This enables and wakes `eDP-1`, even while locked. If Hyprland already reports the panel as on, the shortcut briefly turns it off and back on. External displays stay on. The override lasts until the next lid close or config reload.
 
 Run `lua tests/monitors.lua` from the repository root to simulate docking and undocking without touching the running desktop.
 
