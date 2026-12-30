@@ -1,0 +1,9 @@
+{
+    "manifestVersion": 1,
+    "id": "local.wifi-menu",
+    "name": "Wi-Fi menu",
+    "version": "1.0.0",
+    "description": "Open the dashboard Wi-Fi panel from the horizontal bar.",
+    "compatibility": { "api": 1, "ambxst": "1.4.2" },
+    "operations": [{ "type": "patch", "source": "wifi.patch" }]
+}

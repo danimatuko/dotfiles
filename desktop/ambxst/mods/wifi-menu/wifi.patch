@@ -1,0 +1,70 @@
+diff --git a/modules/bar/BarContent.qml b/modules/bar/BarContent.qml
+--- a/modules/bar/BarContent.qml
++++ b/modules/bar/BarContent.qml
+@@ -532,2 +532,66 @@
++                        StyledRect {
++                            id: wifiButton
++                            Layout.preferredWidth: 36
++                            Layout.fillHeight: true
++                            variant: wifiPopup.isOpen ? "primary" : "bg"
++                            enableShadow: root.shadowsEnabled
++                            radius: root.innerRadius
++
++                            Rectangle {
++                                anchors.fill: parent
++                                radius: parent.radius
++                                color: Styling.srItem("overprimary")
++                                opacity: wifiMouse.containsMouse && !wifiPopup.isOpen ? 0.25 : 0
++                                Behavior on opacity {
++                                    NumberAnimation { duration: Config.animDuration / 2 }
++                                }
++                            }
++
++                            Text {
++                                anchors.centerIn: parent
++                                font: wifiSignal.font
++                                color: wifiSignal.color
++                                opacity: 0.4
++                                visible: wifiSignal.text !== Icons.wifiOff && wifiSignal.text !== Icons.wifiHigh
++                                text: Icons.wifiHigh
++                            }
++
++                            Text {
++                                id: wifiSignal
++                                anchors.centerIn: parent
++                                font.family: Icons.font
++                                font.pixelSize: 18
++                                color: wifiPopup.isOpen ? wifiButton.item : Styling.srItem("overprimary")
++                                text: NetworkService.wifiEnabled
++                                    ? NetworkService.wifiIconForStrength(NetworkService.networkStrength) : Icons.wifiOff
++                            }
++
++                            MouseArea {
++                                id: wifiMouse
++                                anchors.fill: parent
++                                hoverEnabled: true
++                                cursorShape: Qt.PointingHandCursor
++                                onClicked: wifiPopup.toggle()
++                            }
++
++                            StyledToolTip {
++                                visible: wifiMouse.containsMouse && !wifiPopup.isOpen
++                                tooltipText: I18n.t(NetworkService.wifiEnabled ? "wifi.tooltip_on" : "wifi.tooltip_off")
++                            }
++
++                            BarPopup {
++                                id: wifiPopup
++                                anchorItem: wifiButton
++                                bar: root
++                                contentWidth: 380
++                                contentHeight: 360
++                                Loader {
++                                    anchors.fill: parent
++                                    active: wifiPopup.isOpen
++                                    source: "../widgets/dashboard/controls/WifiPanel.qml"
++                                }
++                            }
++                        }
++
+                         ControlsButton {
+                             id: controlsButton
