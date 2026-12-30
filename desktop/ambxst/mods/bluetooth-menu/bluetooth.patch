@@ -1,0 +1,61 @@
+diff --git a/modules/bar/BarContent.qml b/modules/bar/BarContent.qml
+--- a/modules/bar/BarContent.qml
++++ b/modules/bar/BarContent.qml
+@@ -532,2 +532,57 @@
++                        StyledRect {
++                            id: bluetoothButton
++                            Layout.preferredWidth: 36
++                            Layout.fillHeight: true
++                            variant: bluetoothPopup.isOpen ? "primary" : "bg"
++                            enableShadow: root.shadowsEnabled
++                            radius: root.innerRadius
++                            Component.onCompleted: BluetoothService.initialize()
++
++                            Rectangle {
++                                anchors.fill: parent
++                                radius: parent.radius
++                                color: Styling.srItem("overprimary")
++                                opacity: bluetoothMouse.containsMouse && !bluetoothPopup.isOpen ? 0.25 : 0
++                                Behavior on opacity {
++                                    NumberAnimation { duration: Config.animDuration / 2 }
++                                }
++                            }
++
++                            Text {
++                                anchors.centerIn: parent
++                                font.family: Icons.font
++                                font.pixelSize: 18
++                                color: bluetoothPopup.isOpen ? bluetoothButton.item : Styling.srItem("overprimary")
++                                text: !BluetoothService.enabled ? Icons.bluetoothOff
++                                    : BluetoothService.connected ? Icons.bluetoothConnected : Icons.bluetooth
++                            }
++
++                            MouseArea {
++                                id: bluetoothMouse
++                                anchors.fill: parent
++                                hoverEnabled: true
++                                cursorShape: Qt.PointingHandCursor
++                                onClicked: bluetoothPopup.toggle()
++                            }
++
++                            StyledToolTip {
++                                visible: bluetoothMouse.containsMouse && !bluetoothPopup.isOpen
++                                tooltipText: I18n.t("settings.bluetooth")
++                            }
++
++                            BarPopup {
++                                id: bluetoothPopup
++                                anchorItem: bluetoothButton
++                                bar: root
++                                contentWidth: 380
++                                contentHeight: 360
++                                Loader {
++                                    anchors.fill: parent
++                                    active: bluetoothPopup.isOpen
++                                    source: "../widgets/dashboard/controls/BluetoothPanel.qml"
++                                }
++                            }
++                        }
++
+                         ControlsButton {
+                             id: controlsButton
