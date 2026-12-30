@@ -1,0 +1,9 @@
+{
+    "manifestVersion": 1,
+    "id": "local.hide-tools",
+    "name": "Hide Tools button",
+    "version": "1.0.0",
+    "description": "Hide the toolbox button beside the system tray on the top bar.",
+    "compatibility": { "api": 1, "ambxst": "1.4.2" },
+    "operations": [{ "type": "patch", "source": "hide-tools.patch" }]
+}

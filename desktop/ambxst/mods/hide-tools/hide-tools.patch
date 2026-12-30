@@ -1,0 +1,9 @@
+diff --git a/modules/bar/BarContent.qml b/modules/bar/BarContent.qml
+--- a/modules/bar/BarContent.qml
++++ b/modules/bar/BarContent.qml
+@@ -518,4 +518,5 @@
+                         ToolsButton {
+                             id: toolsButton
++                            visible: Config.bar.position !== "top"
+                             startRadius: root.innerRadius
+                             endRadius: root.innerRadius
