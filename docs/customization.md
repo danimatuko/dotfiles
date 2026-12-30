@@ -39,3 +39,13 @@ ambxst reload
 ```
 
 To undo, run `ambxst mods disable local.wallpaper-recovery` and reload Ambxst.
+
+To open the native Bluetooth panel beside the system tray on a horizontal bar (Ambxst 1.4.2):
+
+```bash
+ambxst mods install "$PWD/desktop/ambxst/mods/bluetooth-menu"
+ambxst mods enable local.bluetooth-menu
+ambxst reload
+```
+
+To undo, run `ambxst mods disable local.bluetooth-menu` and reload Ambxst.
