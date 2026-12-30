@@ -13,6 +13,7 @@ else
 end
 
 hl.env("WEZTERM_THEME_FILE", home .. "/.cache/ambxst/ambxst.toml")
+hl.env("NVIM_THEME_FILE", home .. "/.cache/ambxst/colors.json")
 
 -- Replace Ambxst defaults for these keys.
 for keys, command in pairs({

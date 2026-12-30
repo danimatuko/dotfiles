@@ -6,6 +6,7 @@
 return {
   "AstroNvim/astrocommunity",
   { import = "astrocommunity.pack.lua" },
+  { import = "astrocommunity.pack.docker" },
   -- import/override with your plugins folder
   { import = "astrocommunity.colorscheme.vim-moonfly-colors" },
   { import = "astrocommunity.recipes.picker-nvchad-theme" },
