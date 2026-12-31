@@ -12,16 +12,16 @@
     },
     "listeners": [
       {
-        "timeout": 150,
+        "timeout": 300,
         "onTimeout": "axctl brightness save && axctl brightness set 0.1",
         "onResume": "axctl brightness restore"
       },
       {
-        "timeout": 300,
+        "timeout": 600,
         "onTimeout": "loginctl lock-session"
       },
       {
-        "timeout": 330,
+        "timeout": 900,
         "onTimeout": "ambxst screen off",
         "onResume": "ambxst screen on"
       },
